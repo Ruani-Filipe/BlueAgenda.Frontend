@@ -9,12 +9,14 @@ const routes = [
   {
     path: '/login',
     name: 'Login',
-    component: LoginPage
+    component: LoginPage,
+    meta: { requiresAuth: false }
   },
   {
     path: '/register',
     name: 'Register',
-    component: RegisterPage
+    component: RegisterPage,
+    meta: { requiresAuth: false }
   },
   {
     path: '/contacts',
@@ -36,13 +38,18 @@ const router = createRouter({
 router.beforeEach((to, from, next) => {
   const authStore = useAuthStore()
   
-  if (to.meta.requiresAuth && !authStore.isAuthenticated) {
-    next('/login')
-  } else if ((to.path === '/login' || to.path === '/register') && authStore.isAuthenticated) {
-    next('/contacts')
-  } else {
+  if ((to.path === '/login' || to.path === '/register') && authStore.isAuthenticated) {
     next()
+    return
   }
+
+  if (to.meta.requiresAuth && !authStore.isAuthenticated) {
+    console.warn('[Router] Redirecionando para login: não autenticado')
+    next('/login')
+    return
+  }
+
+  next()
 })
 
 export default router

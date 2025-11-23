@@ -1,34 +1,49 @@
 <template>
   <div class="app-container">
-    <Header v-if="isAuthenticated" />
+    <Header />
     <main class="main-content">
-      <RouterView />
+      <router-view />
     </main>
-    <Footer v-if="isAuthenticated" />
+    <Footer />
   </div>
 </template>
 
 <script setup>
-import { computed } from 'vue'
-import { useAuthStore } from './stores/authStore'
-import { RouterView } from 'vue-router'
 import Header from './components/Header.vue'
 import Footer from './components/Footer.vue'
-
-const authStore = useAuthStore()
-const isAuthenticated = computed(() => authStore.isAuthenticated)
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .app-container {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  background-color: #f0f4f8;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100vh;
+  width: 100%;
+  gap: 0;
 }
 
 .main-content {
-  flex: 1;
-  padding: 2rem;
+  overflow-y: auto;
+  padding: 1.5rem;
+  background-color: #f5f5f5;
+  min-height: 0;
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    padding: 1rem;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .main-content {
+    padding: 1.25rem;
+  }
+}
+
+@media (min-width: 769px) {
+  .main-content {
+    padding: 2rem;
+  }
 }
 </style>

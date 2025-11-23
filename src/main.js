@@ -3,6 +3,7 @@ import { createPinia } from 'pinia'
 import PrimeVue from 'primevue/config'
 import router from './router'
 import App from './App.vue'
+import './style.css'
 
 import '@primeuix/themes/Lara'
 import 'primeicons/primeicons.css'
